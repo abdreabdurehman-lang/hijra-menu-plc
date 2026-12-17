@@ -9,9 +9,52 @@
         :root { --gold: #d4af37; --dark: #121212; --card-bg: #1e1e1e; --text-light: #f8f9fa; --text-muted: #adb5bd; }
         * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; }
         body { background-color: var(--dark); color: var(--text-light); padding: 20px; }
+
+        /* Admin Login Gate */
+        #authGate {
+            position: fixed;
+            inset: 0;
+            background: radial-gradient(circle, #1d1810 0%, #090909 100%);
+            z-index: 9999;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+        }
+        .auth-card {
+            width: 100%;
+            max-width: 400px;
+            background: #1a1a1a;
+            border: 1px solid var(--gold);
+            border-radius: 18px;
+            padding: 30px 24px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.6);
+        }
+        .auth-card h2 { color: var(--gold); margin-bottom: 8px; font-size: 1.5rem; }
+        .auth-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; }
+        .auth-card input {
+            width: 100%;
+            padding: 13px 15px;
+            background: #111;
+            border: 1px solid #444;
+            color: #fff;
+            border-radius: 10px;
+            outline: none;
+            font-size: 1rem;
+            margin-bottom: 14px;
+            text-align: center;
+            letter-spacing: 2px;
+        }
+        .auth-card input:focus { border-color: var(--gold); }
+        .auth-error { color: #ff6b6b; font-size: 0.85rem; margin-bottom: 12px; min-height: 20px; }
+
+        #adminDashboardContent { display: none; }
+
         .container { max-width: 1000px; margin: 0 auto; }
-        .admin-header { background: linear-gradient(135deg, #000, #1a1a1a); padding: 25px; border-radius: 16px; border: 2px solid var(--gold); text-align: center; margin-bottom: 25px; box-shadow: 0 10px 30px rgba(212,175,55,0.15); }
+        .admin-header { background: linear-gradient(135deg, #000, #1a1a1a); padding: 25px; border-radius: 16px; border: 2px solid var(--gold); text-align: center; margin-bottom: 25px; box-shadow: 0 10px 30px rgba(212,175,55,0.15); position: relative; }
         .admin-header h1 { color: var(--gold); font-size: 2rem; margin-bottom: 5px; }
+        .logout-btn { position: absolute; top: 18px; right: 18px; background: #2b2b2b; color: var(--gold); border: 1px solid rgba(212,175,55,0.4); padding: 7px 14px; border-radius: 8px; font-size: 0.82rem; font-weight: 600; cursor: pointer; }
         .section { background: var(--card-bg); border: 1px solid #333; padding: 20px; border-radius: 16px; margin-bottom: 25px; }
         .section h2 { color: var(--gold); font-size: 1.3rem; margin-bottom: 15px; border-bottom: 1px solid #333; padding-bottom: 8px; display: flex; align-items: center; gap: 10px; }
         .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 15px; margin-bottom: 15px; }
@@ -30,128 +73,192 @@
     </style>
 </head>
 <body>
-    <div class="container">
-        <div class="admin-header">
-            <h1><i class="fas fa-crown"></i> Hijra Restaurant Admin Dashboard</h1>
-            <p>Manage menu items, stock status, social media links, and profile.</p>
-        </div>
 
-        <!-- Restaurant Settings, Logo & Social Media Links -->
-        <div class="section">
-            <h2><i class="fas fa-store"></i> Restaurant Profile, Logo, Developer WhatsApp & Social Links</h2>
-            <form id="settingsForm" onsubmit="updateSettings(event)">
-                <div class="form-grid">
-                    <div>
-                        <label style="color:var(--text-muted); font-size:0.85rem;">Restaurant Name:</label>
-                        <input type="text" id="setRestName" required>
-                    </div>
-                    <div>
-                        <label style="color:var(--text-muted); font-size:0.85rem;">Working Hours:</label>
-                        <input type="text" id="setHours" required>
-                    </div>
-                    <div>
-                        <label style="color:var(--text-muted); font-size:0.85rem;">Address / Location:</label>
-                        <input type="text" id="setAddress" required>
-                    </div>
-                    <div>
-                        <label style="color:var(--text-muted); font-size:0.85rem;"><i class="fab fa-whatsapp"></i> Developer WhatsApp Link:</label>
-                        <input type="text" id="setDevLink" placeholder="https://wa.me/2519...">
-                    </div>
-                </div>
-                <div style="margin-bottom: 15px;">
-                    <label style="color:var(--text-muted); font-size:0.85rem;">Subtitle / Bio Description:</label>
-                    <textarea id="setSubtitle" required></textarea>
-                </div>
-                <div class="form-grid" style="margin-top: 15px;">
-                    <div>
-                        <label style="color:var(--text-muted); font-size:0.85rem;"><i class="fab fa-tiktok"></i> TikTok Link:</label>
-                        <input type="text" id="setTiktok" placeholder="https://tiktok.com/@...">
-                    </div>
-                    <div>
-                        <label style="color:var(--text-muted); font-size:0.85rem;"><i class="fab fa-instagram"></i> Instagram Link:</label>
-                        <input type="text" id="setInstagram" placeholder="https://instagram.com/...">
-                    </div>
-                    <div>
-                        <label style="color:var(--text-muted); font-size:0.85rem;"><i class="fab fa-whatsapp"></i> Restaurant WhatsApp:</label>
-                        <input type="text" id="setWhatsapp" placeholder="https://wa.me/...">
-                    </div>
-                    <div>
-                        <label style="color:var(--text-muted); font-size:0.85rem;"><i class="fab fa-facebook"></i> Facebook Link:</label>
-                        <input type="text" id="setFacebook" placeholder="https://facebook.com/...">
-                    </div>
-                    <div>
-                        <label style="color:var(--text-muted); font-size:0.85rem;"><i class="fas fa-envelope"></i> Email Address:</label>
-                        <input type="email" id="setEmail" placeholder="info@hijra.com">
-                    </div>
-                </div>
-                <div style="margin: 15px 0;">
-                    <label style="color:var(--text-muted); font-size:0.85rem;">Restaurant Logo Image:</label>
-                    <input type="file" id="logoFile" accept="image/*">
-                </div>
-                <button type="submit" class="btn"><i class="fas fa-save"></i> Save All Settings</button>
-            </form>
-        </div>
+    <!-- Admin Access Code & Login Gate -->
+    <div id="authGate">
+        <form class="auth-card" onsubmit="verifyAdminLogin(event)">
+            <div style="font-size: 2.2rem; color: var(--gold); margin-bottom: 10px;"><i class="fas fa-lock"></i></div>
+            <h2>Admin Access</h2>
+            <p>Enter your admin login & secret code to open dashboard.</p>
+            <input type="text" id="adminUsername" placeholder="Admin Username" required style="letter-spacing: normal; text-align: left;">
+            <input type="password" id="adminCodeInput" placeholder="Enter Access Code" required>
+            <div class="auth-error" id="authError"></div>
+            <button type="submit" class="btn" style="width: 100%;"><i class="fas fa-sign-in-alt"></i> Login to Dashboard</button>
+        </form>
+    </div>
 
-        <!-- Add Menu Item -->
-        <div class="section">
-            <h2><i class="fas fa-utensils"></i> Add Menu Item / Food / Drink</h2>
-            <form id="menuForm" onsubmit="addMenu(event)">
-                <div class="form-grid">
-                    <input type="text" id="title" placeholder="Food/Drink Name (e.g. Mandi)" required>
-                    <input type="text" id="category" placeholder="Category (e.g. Lunch, Drinks)" required>
-                    <input type="number" step="0.01" id="price" placeholder="Price (Birr)" required>
-                    <select id="is_featured">
-                        <option value="0">Normal Item</option>
-                        <option value="1">⭐ Today's Special (Featured Slider)</option>
-                    </select>
-                </div>
-                <textarea id="description" placeholder="Description..."></textarea>
-                <div style="margin: 15px 0;">
-                    <label style="display: block; margin-bottom: 5px; color: var(--text-muted);">Food/Drink Image:</label>
-                    <input type="file" id="imageFile" accept="image/*" required>
-                </div>
-                <button type="submit" class="btn"><i class="fas fa-plus"></i> Add Item</button>
-            </form>
-        </div>
-
-        <!-- Manage Menu Items, Stock Status & Special -->
-        <div class="section">
-            <h2><i class="fas fa-list"></i> Menu Items, Stock Status & Special Selector</h2>
-            <div style="overflow-x: auto;">
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Image</th>
-                            <th>Name</th>
-                            <th>Category</th>
-                            <th>Price</th>
-                            <th>Stock Status</th>
-                            <th>Special Slider</th>
-                            <th>Actions</th>
-                        </tr>
-                    </thead>
-                    <tbody id="menuTableBody"></tbody>
-                </table>
+    <div id="adminDashboardContent">
+        <div class="container">
+            <div class="admin-header">
+                <button class="logout-btn" onclick="logoutAdmin()"><i class="fas fa-sign-out-alt"></i> Lock</button>
+                <h1><i class="fas fa-crown"></i> Hijra Restaurant Admin Dashboard</h1>
+                <p>Manage menu items, stock status, social media links, and profile.</p>
             </div>
-        </div>
 
-        <!-- Payment Options -->
-        <div class="section">
-            <h2><i class="fas fa-wallet"></i> Manage Payment Options</h2>
-            <form id="paymentForm" onsubmit="addPayment(event)">
-                <div class="form-grid">
-                    <input type="text" id="bankName" placeholder="Bank Name (e.g. CBE / Telebirr)" required>
-                    <input type="text" id="accountNumber" placeholder="Account Number" required>
-                    <input type="text" id="accountHolder" placeholder="Account Holder Name (Name)" required>
+            <!-- Restaurant Settings, Logo & Social Media Links -->
+            <div class="section">
+                <h2><i class="fas fa-store"></i> Restaurant Profile, Logo, Developer WhatsApp & Social Links</h2>
+                <form id="settingsForm" onsubmit="updateSettings(event)">
+                    <div class="form-grid">
+                        <div>
+                            <label style="color:var(--text-muted); font-size:0.85rem;">Restaurant Name:</label>
+                            <input type="text" id="setRestName" required>
+                        </div>
+                        <div>
+                            <label style="color:var(--text-muted); font-size:0.85rem;">Working Hours:</label>
+                            <input type="text" id="setHours" required>
+                        </div>
+                        <div>
+                            <label style="color:var(--text-muted); font-size:0.85rem;">Address / Location:</label>
+                            <input type="text" id="setAddress" required>
+                        </div>
+                        <div>
+                            <label style="color:var(--text-muted); font-size:0.85rem;"><i class="fab fa-whatsapp"></i> Developer WhatsApp Link:</label>
+                            <input type="text" id="setDevLink" placeholder="https://wa.me/2519...">
+                        </div>
+                    </div>
+                    <div style="margin-bottom: 15px;">
+                        <label style="color:var(--text-muted); font-size:0.85rem;">Subtitle / Bio Description:</label>
+                        <textarea id="setSubtitle" required></textarea>
+                    </div>
+                    <div class="form-grid" style="margin-top: 15px;">
+                        <div>
+                            <label style="color:var(--text-muted); font-size:0.85rem;"><i class="fab fa-tiktok"></i> TikTok Link:</label>
+                            <input type="text" id="setTiktok" placeholder="https://tiktok.com/@...">
+                        </div>
+                        <div>
+                            <label style="color:var(--text-muted); font-size:0.85rem;"><i class="fab fa-instagram"></i> Instagram Link:</label>
+                            <input type="text" id="setInstagram" placeholder="https://instagram.com/...">
+                        </div>
+                        <div>
+                            <label style="color:var(--text-muted); font-size:0.85rem;"><i class="fab fa-whatsapp"></i> Restaurant WhatsApp:</label>
+                            <input type="text" id="setWhatsapp" placeholder="https://wa.me/...">
+                        </div>
+                        <div>
+                            <label style="color:var(--text-muted); font-size:0.85rem;"><i class="fab fa-facebook"></i> Facebook Link:</label>
+                            <input type="text" id="setFacebook" placeholder="https://facebook.com/...">
+                        </div>
+                        <div>
+                            <label style="color:var(--text-muted); font-size:0.85rem;"><i class="fas fa-envelope"></i> Email Address:</label>
+                            <input type="email" id="setEmail" placeholder="info@hijra.com">
+                        </div>
+                    </div>
+                    <div style="margin: 15px 0;">
+                        <label style="color:var(--text-muted); font-size:0.85rem;">Restaurant Logo Image:</label>
+                        <input type="file" id="logoFile" accept="image/*">
+                    </div>
+                    <button type="submit" class="btn"><i class="fas fa-save"></i> Save All Settings</button>
+                </form>
+            </div>
+
+            <!-- Add Menu Item -->
+            <div class="section">
+                <h2><i class="fas fa-utensils"></i> Add Menu Item / Food / Drink</h2>
+                <form id="menuForm" onsubmit="addMenu(event)">
+                    <div class="form-grid">
+                        <input type="text" id="title" placeholder="Food/Drink Name (e.g. Mandi)" required>
+                        <input type="text" id="category" placeholder="Category (e.g. Lunch, Drinks)" required>
+                        <input type="number" step="0.01" id="price" placeholder="Price (Birr)" required>
+                        <select id="is_featured">
+                            <option value="0">Normal Item</option>
+                            <option value="1">⭐ Today's Special (Featured Slider)</option>
+                        </select>
+                    </div>
+                    <textarea id="description" placeholder="Description..."></textarea>
+                    <div style="margin: 15px 0;">
+                        <label style="display: block; margin-bottom: 5px; color: var(--text-muted);">Food/Drink Image:</label>
+                        <input type="file" id="imageFile" accept="image/*" required>
+                    </div>
+                    <button type="submit" class="btn"><i class="fas fa-plus"></i> Add Item</button>
+                </form>
+            </div>
+
+            <!-- Manage Menu Items, Stock Status & Special -->
+            <div class="section">
+                <h2><i class="fas fa-list"></i> Menu Items, Stock Status & Special Selector</h2>
+                <div style="overflow-x: auto;">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Image</th>
+                                <th>Name</th>
+                                <th>Category</th>
+                                <th>Price</th>
+                                <th>Stock Status</th>
+                                <th>Special Slider</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="menuTableBody"></tbody>
+                    </table>
                 </div>
-                <button type="submit" class="btn"><i class="fas fa-plus"></i> Add Payment Account</button>
-            </form>
-            <div style="margin-top: 15px;" id="paymentList"></div>
+            </div>
+
+            <!-- Payment Options -->
+            <div class="section">
+                <h2><i class="fas fa-wallet"></i> Manage Payment Options</h2>
+                <form id="paymentForm" onsubmit="addPayment(event)">
+                    <div class="form-grid">
+                        <input type="text" id="bankName" placeholder="Bank Name (e.g. CBE / Telebirr)" required>
+                        <input type="text" id="accountNumber" placeholder="Account Number" required>
+                        <input type="text" id="accountHolder" placeholder="Account Holder Name (Name)" required>
+                    </div>
+                    <button type="submit" class="btn"><i class="fas fa-plus"></i> Add Payment Account</button>
+                </form>
+                <div style="margin-top: 15px;" id="paymentList"></div>
+            </div>
         </div>
     </div>
 
     <script>
+        // Set your secret admin access code here before deploying
+        const ADMIN_ACCESS_CODE = "HIJRA2026";
+        const AUTH_STORAGE_KEY = "hijra_admin_authenticated";
+
         let currentLogoUrl = '';
+        let dashboardInitialized = false;
+
+        function verifyAdminLogin(e) {
+            e.preventDefault();
+            const username = document.getElementById('adminUsername').value.trim();
+            const code = document.getElementById('adminCodeInput').value.trim();
+            const errEl = document.getElementById('authError');
+
+            if (!username) {
+                errEl.innerText = "Please enter admin username.";
+                return;
+            }
+            if (code !== ADMIN_ACCESS_CODE) {
+                errEl.innerText = "Invalid access code. Try again.";
+                return;
+            }
+
+            sessionStorage.setItem(AUTH_STORAGE_KEY, "true");
+            errEl.innerText = "";
+            unlockDashboard();
+        }
+
+        function unlockDashboard() {
+            document.getElementById('authGate').style.display = 'none';
+            document.getElementById('adminDashboardContent').style.display = 'block';
+            if (!dashboardInitialized) {
+                dashboardInitialized = true;
+                loadAdminData();
+            }
+        }
+
+        function logoutAdmin() {
+            sessionStorage.removeItem(AUTH_STORAGE_KEY);
+            document.getElementById('adminCodeInput').value = '';
+            document.getElementById('adminDashboardContent').style.display = 'none';
+            document.getElementById('authGate').style.display = 'flex';
+        }
+
+        window.addEventListener('load', () => {
+            if (sessionStorage.getItem(AUTH_STORAGE_KEY) === "true") {
+                unlockDashboard();
+            }
+        });
 
         async function loadAdminData() {
             const resSet = await fetch('/api/settings');
@@ -296,8 +403,6 @@
                 loadAdminData();
             }
         }
-
-        loadAdminData();
     </script>
 </body>
 </html>
