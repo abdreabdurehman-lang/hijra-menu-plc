@@ -9,26 +9,61 @@
         :root { 
             --gold: #d4af37; 
             --dark-bg: #f4f6f9; 
-            --card-light: #ffffff; 
+            --card-light: rgba(255, 255, 255, 0.93); 
             --text-main: #212529; 
-            --text-muted: #6c757d; 
-            --border-color: #dee2e6;
+            --text-muted: #495057; 
+            --border-color: rgba(212, 175, 55, 0.25);
+            --bg-dim: rgba(0, 0, 0, 0.68);
         }
 
         [data-theme="dark"] {
             --gold: #d4af37;
             --dark-bg: #121212;
-            --card-light: #1e1e1e;
+            --card-light: rgba(28, 28, 28, 0.91);
             --text-main: #f8f9fa;
-            --text-muted: #adb5bd;
-            --border-color: #2a2a2a;
+            --text-muted: #ced4da;
+            --border-color: rgba(212, 175, 55, 0.25);
+            --bg-dim: rgba(0, 0, 0, 0.76);
         }
 
-        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; transition: background 0.3s, color 0.3s; }
-        body { background-color: var(--dark-bg); color: var(--text-main); padding-bottom: 60px; -webkit-tap-highlight-color: transparent; }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Inter', system-ui, -apple-system, sans-serif; transition: background-color 0.25s, color 0.25s; }
+        body { background-color: var(--dark-bg); color: var(--text-main); padding-bottom: 60px; -webkit-tap-highlight-color: transparent; top: 0 !important; position: relative; min-height: 100vh; }
 
-        /* Luxury Splash Animation Screen */
-        #splashScreen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, #1a1a1a 0%, #000000 100%); z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.8s ease; border: 4px solid var(--gold); }
+        /* Background Art: Mandi, Kitfo & Grilled Feasts (No menu items added) */
+        .bg-feast-canvas {
+            position: fixed;
+            inset: 0;
+            z-index: -2;
+            overflow: hidden;
+            background: radial-gradient(circle at 25% 20%, #2b180c 0%, #140c07 55%, #090604 100%);
+        }
+        .bg-feast-svg {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            opacity: 0.55;
+        }
+        .bg-overlay {
+            position: fixed;
+            inset: 0;
+            z-index: -1;
+            background: var(--bg-dim);
+            pointer-events: none;
+        }
+
+        /* Hide default Google Translate top banner */
+        .goog-te-banner-frame.skiptranslate, .skiptranslate iframe { display: none !important; }
+        #google_translate_element { display: none; }
+
+        /* Luxury Splash Screen without plain border line, with corner floral ornaments */
+        #splashScreen { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle, #1c1812 0%, #070604 100%); z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.6s ease; overflow: hidden; }
+        .corner-floral { position: fixed; width: 96px; height: 96px; pointer-events: none; z-index: 10000; opacity: 0.88; filter: drop-shadow(0 2px 8px rgba(212,175,55,0.25)); }
+        .corner-floral.tl { top: 8px; left: 8px; }
+        .corner-floral.tr { top: 8px; right: 8px; transform: scaleX(-1); }
+        .corner-floral.bl { bottom: 8px; left: 8px; transform: scaleY(-1); }
+        .corner-floral.br { bottom: 8px; right: 8px; transform: scale(-1); }
+
         .splash-logo-box { position: relative; width: 130px; height: 130px; display: flex; justify-content: center; align-items: center; margin-bottom: 15px; }
         .splash-logo-box i.fa-utensils { font-size: 3.8rem; color: var(--gold); position: absolute; animation: crossCut 1.8s ease infinite alternate; }
         .splash-logo-box i.fa-hat-chef { font-size: 4.2rem; color: #fff; z-index: 2; position: absolute; animation: chefBounce 1.8s ease infinite alternate; }
@@ -41,26 +76,30 @@
         @keyframes chefBounce { 0% { transform: translateY(-5px); } 100% { transform: translateY(5px); } }
         @keyframes fadeInText { from { opacity: 0; transform: translateY(15px); } to { opacity: 1; transform: translateY(0); } }
 
-        .app-container { width: 100%; max-width: 480px; margin: 0 auto; min-height: 100vh; background: var(--dark-bg); box-shadow: 0 0 40px rgba(0,0,0,0.15); position: relative; }
+        /* Scroll Reveal Majesty */
+        .reveal-item { opacity: 0; transform: translateY(18px); transition: opacity 0.45s ease, transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+        .reveal-item.visible { opacity: 1; transform: translateY(0); }
+
+        .app-container { width: 100%; max-width: 480px; margin: 0 auto; min-height: 100vh; background: rgba(18, 18, 18, 0.24); box-shadow: 0 0 40px rgba(0,0,0,0.35); position: relative; }
         @media (min-width: 768px) { .app-container { max-width: 850px; } }
 
-        .header { background: linear-gradient(135deg, #000000, #1a1a1a); color: white; padding: 35px 20px; text-align: center; border-bottom: 2px solid var(--gold); box-shadow: 0 10px 30px rgba(212,175,55,0.2); }
+        .header { background: linear-gradient(135deg, rgba(0,0,0,0.86), rgba(26,26,26,0.86)); color: white; padding: 35px 20px; text-align: center; border-bottom: 2px solid var(--gold); box-shadow: 0 10px 30px rgba(212,175,55,0.2); }
         .header-logo { width: 85px; height: 85px; border-radius: 50%; object-fit: cover; border: 2px solid var(--gold); margin-bottom: 12px; box-shadow: 0 5px 15px rgba(212,175,55,0.3); }
         .header h1 { font-size: 2.2rem; margin-bottom: 6px; font-weight: 800; color: var(--gold); letter-spacing: 1px; }
         @media (min-width: 768px) { .header h1 { font-size: 2.6rem; } }
-        .header p { font-size: 0.95rem; opacity: 0.85; max-width: 600px; margin: 0 auto 12px auto; line-height: 1.4; color: #ddd; }
+        .header p { font-size: 0.95rem; opacity: 0.88; max-width: 600px; margin: 0 auto 12px auto; line-height: 1.4; color: #eee; }
         .info-badges { display: flex; justify-content: center; gap: 12px; font-size: 0.85rem; color: var(--gold); flex-wrap: wrap; }
-        .info-badges span { background: rgba(212,175,55,0.12); padding: 5px 12px; border-radius: 20px; border: 1px solid rgba(212,175,55,0.3); }
+        .info-badges span { background: rgba(212,175,55,0.14); padding: 5px 12px; border-radius: 20px; border: 1px solid rgba(212,175,55,0.35); }
 
         .controls-container { max-width: 100%; margin: -22px auto 22px auto; padding: 0 15px; z-index: 10; position: relative; }
-        .search-lang-box { background: var(--card-light); padding: 10px 18px; border-radius: 50px; box-shadow: 0 8px 25px rgba(0,0,0,0.1); display: flex; align-items: center; gap: 10px; border: 1px solid var(--border-color); }
-        .search-lang-box input { flex: 1; border: none; outline: none; font-size: 1rem; color: var(--text-main); background: transparent; min-width: 0; }
-        .search-lang-box select, .theme-btn, .layout-btn { border: 1px solid rgba(212,175,55,0.4); padding: 6px 12px; border-radius: 20px; background: var(--card-light); color: var(--gold); font-weight: 600; cursor: pointer; outline: none; font-size: 0.85rem; }
+        .search-lang-box { background: var(--card-light); padding: 10px 18px; border-radius: 50px; box-shadow: 0 8px 25px rgba(0,0,0,0.18); display: flex; align-items: center; gap: 10px; border: 1px solid var(--border-color); flex-wrap: wrap; backdrop-filter: blur(6px); }
+        .search-lang-box input { flex: 1; border: none; outline: none; font-size: 1rem; color: var(--text-main); background: transparent; min-width: 120px; }
+        .search-lang-box select, .theme-btn, .layout-btn { border: 1px solid rgba(212,175,55,0.45); padding: 6px 12px; border-radius: 20px; background: var(--card-light); color: var(--gold); font-weight: 600; cursor: pointer; outline: none; font-size: 0.85rem; }
 
         /* Featured Slider Banner */
         .featured-slider-container { padding: 0 15px; margin-bottom: 22px; position: relative; overflow: hidden; }
         .slider-track { display: flex; transition: transform 0.5s ease; }
-        .featured-card { min-width: 100%; background: linear-gradient(135deg, #2a2410, #1e1e1e); border: 1px solid var(--gold); border-radius: 16px; padding: 18px; display: flex; gap: 18px; align-items: center; box-shadow: 0 8px 20px rgba(212,175,55,0.15); flex-shrink: 0; color: #fff; }
+        .featured-card { min-width: 100%; background: linear-gradient(135deg, rgba(42,36,16,0.94), rgba(30,30,30,0.94)); border: 1px solid var(--gold); border-radius: 16px; padding: 18px; display: flex; gap: 18px; align-items: center; box-shadow: 0 8px 20px rgba(212,175,55,0.15); flex-shrink: 0; color: #fff; }
         .featured-card img { width: 110px; height: 110px; object-fit: cover; border-radius: 12px; border: 1px solid var(--gold); flex-shrink: 0; }
         .featured-info h3 { color: var(--gold); font-size: 1.15rem; margin-bottom: 4px; }
         .featured-info p { font-size: 0.85rem; color: #adb5bd; margin-bottom: 8px; display: -webkit-box; line-clamp: 2; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
@@ -76,7 +115,7 @@
         .menu-container.list-view { grid-template-columns: 1fr !important; }
         @media (min-width: 768px) { .menu-container { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 20px; padding: 0 20px; } }
         
-        .card { background: var(--card-light); border-radius: 16px; overflow: hidden; border: 1px solid var(--border-color); transition: transform 0.2s ease, border-color 0.2s; cursor: pointer; display: flex; flex-direction: column; box-shadow: 0 4px 15px rgba(0,0,0,0.05); position: relative; }
+        .card { background: var(--card-light); border-radius: 16px; overflow: hidden; border: 1px solid var(--border-color); transition: transform 0.2s ease, border-color 0.2s, opacity 0.45s ease; cursor: pointer; display: flex; flex-direction: column; box-shadow: 0 4px 15px rgba(0,0,0,0.12); position: relative; backdrop-filter: blur(5px); }
         .menu-container.list-view .card { flex-direction: row; align-items: center; }
         .card:hover { transform: translateY(-4px); border-color: var(--gold); }
         
@@ -91,7 +130,7 @@
         .card-desc { font-size: 0.8rem; color: var(--text-muted); margin-bottom: 12px; display: -webkit-box; line-clamp: 2; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
         .card-footer { display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 10px; }
         .price { font-size: 1.15rem; font-weight: 800; color: var(--gold); }
-        .view-btn { background: rgba(212,175,55,0.15); color: var(--gold); border: 1px solid rgba(212,175,55,0.3); padding: 6px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 600; }
+        .view-btn { background: rgba(212,175,55,0.18); color: var(--gold); border: 1px solid rgba(212,175,55,0.35); padding: 6px 12px; border-radius: 10px; font-size: 0.8rem; font-weight: 600; }
 
         .modal { display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.85); z-index: 100; justify-content: center; align-items: flex-end; backdrop-filter: blur(5px); }
         .modal.active { display: flex; }
@@ -100,22 +139,99 @@
         .modal-img { width: 100%; height: 230px; object-fit: cover; border-radius: 16px; margin-bottom: 15px; border: 1px solid var(--gold); }
 
         .section-box { padding: 0 15px; margin: 30px 0; }
-        .payment-section { background: var(--card-light); border: 1px solid var(--border-color); padding: 22px; border-radius: 16px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+        .payment-section, .feedback-section { background: var(--card-light); border: 1px solid var(--border-color); padding: 22px; border-radius: 16px; box-shadow: 0 5px 20px rgba(0,0,0,0.12); backdrop-filter: blur(5px); }
         .section-box h3 { font-size: 1.15rem; margin-bottom: 15px; color: var(--gold); display: flex; align-items: center; gap: 10px; }
         .payment-grid { display: grid; grid-template-columns: 1fr; gap: 12px; }
         @media (min-width: 768px) { .payment-grid { grid-template-columns: repeat(2, 1fr); } }
         .payment-card { background: var(--dark-bg); border: 1px solid var(--border-color); padding: 15px; border-radius: 12px; font-size: 0.9rem; }
         .payment-card strong { color: var(--gold); font-size: 1rem; }
 
-        .footer { max-width: 800px; margin: 40px auto 20px auto; padding: 25px 20px; text-align: center; border-top: 1px solid var(--border-color); }
+        /* Feedback & Rating */
+        .rating-options { display: flex; gap: 10px; margin-bottom: 15px; flex-wrap: wrap; }
+        .rating-btn { flex: 1; min-width: 120px; background: var(--dark-bg); border: 1px solid var(--border-color); color: var(--text-main); padding: 10px; border-radius: 10px; cursor: pointer; text-align: center; font-size: 0.85rem; font-weight: 600; transition: 0.2s; }
+        .rating-btn.active, .rating-btn:hover { border-color: var(--gold); background: rgba(212,175,55,0.15); color: var(--gold); }
+        .feedback-form input, .feedback-form textarea { width: 100%; background: var(--dark-bg); border: 1px solid var(--border-color); padding: 12px 15px; border-radius: 12px; color: var(--text-main); font-size: 0.95rem; outline: none; margin-bottom: 12px; }
+        .feedback-form input:focus, .feedback-form textarea:focus { border-color: var(--gold); }
+        .feedback-form textarea { resize: none; height: 90px; }
+        .submit-fb-btn { background: var(--gold); color: #000; border: none; width: 100%; padding: 12px; border-radius: 12px; font-weight: bold; font-size: 1rem; cursor: pointer; }
+
+        .footer { max-width: 800px; margin: 40px auto 20px auto; padding: 25px 20px; text-align: center; border-top: 1px solid var(--border-color); background: rgba(0,0,0,0.58); border-radius: 16px; }
         .social-icons { display: flex; justify-content: center; gap: 22px; margin-bottom: 18px; font-size: 1.6rem; }
-        .social-icons a { color: var(--text-muted); transition: color 0.2s; }
+        .social-icons a { color: #ddd; transition: color 0.2s; }
         .social-icons a:hover { color: var(--gold); }
-        .dev-credit { font-size: 0.9rem; color: var(--text-muted); }
+        .dev-credit { font-size: 0.9rem; color: #ddd; }
         .dev-credit a { color: var(--gold); text-decoration: none; font-weight: 600; }
     </style>
 </head>
 <body data-theme="light">
+
+    <!-- Background Artwork: Mandi, Kitfo & Grilled Feasts -->
+    <div class="bg-feast-canvas" aria-hidden="true">
+        <svg class="bg-feast-svg" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+                <radialGradient id="platterGlow" cx="50%" cy="50%" r="50%">
+                    <stop offset="0%" stop-color="#d4af37" stop-opacity="0.28"/>
+                    <stop offset="100%" stop-color="#1a0f08" stop-opacity="0"/>
+                </radialGradient>
+                <linearGradient id="grillEmber" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" stop-color="#e06d1b" stop-opacity="0.35"/>
+                    <stop offset="100%" stop-color="#6b2308" stop-opacity="0.1"/>
+                </linearGradient>
+            </defs>
+            <!-- Mandi Platter motif -->
+            <circle cx="240" cy="220" r="190" fill="url(#platterGlow)"/>
+            <circle cx="240" cy="220" r="145" fill="none" stroke="#d4af37" stroke-width="2" stroke-opacity="0.35"/>
+            <circle cx="240" cy="220" r="115" fill="#3a2210" fill-opacity="0.45"/>
+            <ellipse cx="225" cy="210" rx="48" ry="26" fill="#9c4215" fill-opacity="0.55" transform="rotate(-18 225 210)"/>
+            <circle cx="275" cy="240" r="14" fill="#d4af37" fill-opacity="0.35"/>
+            <circle cx="205" cy="250" r="12" fill="#e67e22" fill-opacity="0.35"/>
+
+            <!-- Kitfo & Mitmita platter motif -->
+            <circle cx="930" cy="250" r="185" fill="url(#platterGlow)"/>
+            <circle cx="930" cy="250" r="135" fill="#2c160c" fill-opacity="0.5" stroke="#d4af37" stroke-width="1.5" stroke-opacity="0.3"/>
+            <ellipse cx="930" cy="250" rx="74" ry="52" fill="#8e2418" fill-opacity="0.48"/>
+            <circle cx="880" cy="215" r="22" fill="#f5e6c8" fill-opacity="0.28"/>
+            <circle cx="980" cy="285" r="18" fill="#c0392b" fill-opacity="0.35"/>
+
+            <!-- Grill & Skewers motif -->
+            <rect x="470" y="470" width="280" height="190" rx="28" fill="url(#grillEmber)" stroke="#d4af37" stroke-width="1.5" stroke-opacity="0.3"/>
+            <line x1="495" y1="520" x2="725" y2="520" stroke="#f39c12" stroke-width="3" stroke-opacity="0.35"/>
+            <line x1="495" y1="565" x2="725" y2="565" stroke="#f39c12" stroke-width="3" stroke-opacity="0.35"/>
+            <line x1="495" y1="610" x2="725" y2="610" stroke="#f39c12" stroke-width="3" stroke-opacity="0.35"/>
+            <ellipse cx="550" cy="520" rx="22" ry="12" fill="#a04000" fill-opacity="0.5"/>
+            <ellipse cx="620" cy="565" rx="25" ry="13" fill="#a04000" fill-opacity="0.5"/>
+            <ellipse cx="680" cy="610" rx="22" ry="12" fill="#a04000" fill-opacity="0.5"/>
+        </svg>
+    </div>
+    <div class="bg-overlay"></div>
+
+    <div id="google_translate_element"></div>
+
+    <!-- Corner Floral Ornaments -->
+    <svg class="corner-floral tl" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 10 Q48 10 68 32 Q42 36 32 68 Q10 48 10 10 Z" fill="#d4af37" fill-opacity="0.28" stroke="#d4af37" stroke-width="1.5"/>
+        <circle cx="24" cy="24" r="6" fill="#d4af37" fill-opacity="0.65"/>
+        <circle cx="42" cy="18" r="4" fill="#f5d77f" fill-opacity="0.55"/>
+        <circle cx="18" cy="42" r="4" fill="#f5d77f" fill-opacity="0.55"/>
+    </svg>
+    <svg class="corner-floral tr" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 10 Q48 10 68 32 Q42 36 32 68 Q10 48 10 10 Z" fill="#d4af37" fill-opacity="0.28" stroke="#d4af37" stroke-width="1.5"/>
+        <circle cx="24" cy="24" r="6" fill="#d4af37" fill-opacity="0.65"/>
+        <circle cx="42" cy="18" r="4" fill="#f5d77f" fill-opacity="0.55"/>
+        <circle cx="18" cy="42" r="4" fill="#f5d77f" fill-opacity="0.55"/>
+    </svg>
+    <svg class="corner-floral bl" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 10 Q48 10 68 32 Q42 36 32 68 Q10 48 10 10 Z" fill="#d4af37" fill-opacity="0.28" stroke="#d4af37" stroke-width="1.5"/>
+        <circle cx="24" cy="24" r="6" fill="#d4af37" fill-opacity="0.65"/>
+        <circle cx="42" cy="18" r="4" fill="#f5d77f" fill-opacity="0.55"/>
+        <circle cx="18" cy="42" r="4" fill="#f5d77f" fill-opacity="0.55"/>
+    </svg>
+    <svg class="corner-floral br" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+        <path d="M10 10 Q48 10 68 32 Q42 36 32 68 Q10 48 10 10 Z" fill="#d4af37" fill-opacity="0.28" stroke="#d4af37" stroke-width="1.5"/>
+        <circle cx="24" cy="24" r="6" fill="#d4af37" fill-opacity="0.65"/>
+        <circle cx="42" cy="18" r="4" fill="#f5d77f" fill-opacity="0.55"/>
+        <circle cx="18" cy="42" r="4" fill="#f5d77f" fill-opacity="0.55"/>
+    </svg>
 
     <!-- Luxury Splash Animation Screen -->
     <div id="splashScreen">
@@ -149,10 +265,10 @@
                 <select id="langSelect" onchange="changeLanguage()">
                     <option value="en" selected>English</option>
                     <option value="am">አማርኛ</option>
+                    <option value="om">Afaan Oromoo</option>
                     <option value="ar">العربية</option>
                     <option value="fr">Français</option>
-                    <option value="tr">Türkçe</option>
-                    <option value="zh">中文</option>
+                    <option value="zh-CN">中文</option>
                 </select>
                 <button class="layout-btn" onclick="toggleLayout()" title="Change Layout"><i class="fas fa-th-large" id="layoutIcon"></i></button>
                 <button class="theme-btn" onclick="toggleTheme()" title="Toggle Dark/Light Mode"><i class="fas fa-moon" id="themeIcon"></i></button>
@@ -160,38 +276,56 @@
         </div>
 
         <!-- Featured Slider Banner -->
-        <div class="featured-slider-container" id="sliderWrapper">
+        <div class="featured-slider-container reveal-item" id="sliderWrapper">
             <div class="slider-track" id="sliderTrack"></div>
         </div>
 
-        <div class="categories-wrapper" id="categoryContainer"></div>
+        <div class="categories-wrapper reveal-item" id="categoryContainer"></div>
         <div class="menu-container" id="menuContainer"></div>
 
         <!-- Payment Options Section -->
-        <div class="section-box">
+        <div class="section-box reveal-item">
             <div class="payment-section">
                 <h3 id="payTitle"><i class="fas fa-wallet"></i> Payment Options</h3>
                 <div class="payment-grid" id="paymentContainer"></div>
             </div>
         </div>
 
-        <div class="footer">
+        <!-- Customer Feedback & Rating Section -->
+        <div class="section-box reveal-item">
+            <div class="feedback-section">
+                <h3 id="fbTitle"><i class="fas fa-star"></i> Rate Our Service & Feedback</h3>
+                <div class="rating-options" id="ratingOptions">
+                    <div class="rating-btn active" id="rate1" onclick="selectRating(this, 'Very Satisfied')">⭐ Very Satisfied</div>
+                    <div class="rating-btn" id="rate2" onclick="selectRating(this, 'Medium')">🌟 Medium</div>
+                    <div class="rating-btn" id="rate3" onclick="selectRating(this, 'Not Satisfied')">⚠️ Not Satisfied</div>
+                </div>
+                <form class="feedback-form" onsubmit="submitFeedback(event)">
+                    <input type="text" id="fbName" placeholder="Your Name" required>
+                    <input type="text" id="fbContact" placeholder="Phone or Email" required>
+                    <textarea id="fbMessage" placeholder="Your feedback or comment..." required></textarea>
+                    <button type="submit" class="submit-fb-btn" id="submitFbBtn">Submit Feedback</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Modal -->
+        <div class="modal" id="foodModal" onclick="closeModal(event)">
+            <div class="modal-content" onclick="event.stopPropagation()">
+                <img id="modalImg" class="modal-img" src="" alt="">
+                <h2 id="modalTitle" style="margin-bottom: 10px; color: var(--gold);"></h2>
+                <p id="modalDesc" style="color: var(--text-muted); margin-bottom: 15px; line-height: 1.5;"></p>
+                <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 15px;">
+                    <span id="modalPrice" class="price" style="font-size: 1.3rem;"></span>
+                    <button id="closeModalBtn" onclick="closeModalDirect()" style="background: var(--gold); color: #000; border: none; padding: 10px 20px; border-radius: 12px; font-weight: bold; cursor: pointer;">Close</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="footer reveal-item">
             <div class="social-icons" id="socialIcons"></div>
             <div class="dev-credit">
                 Powered & Developed by <a id="devLink" href="#" target="_blank">Expert Developer</a>
-            </div>
-        </div>
-    </div>
-
-    <!-- Modal -->
-    <div class="modal" id="foodModal" onclick="closeModal(event)">
-        <div class="modal-content" onclick="event.stopPropagation()">
-            <img id="modalImg" class="modal-img" src="" alt="">
-            <h2 id="modalTitle" style="margin-bottom: 10px; color: var(--gold);"></h2>
-            <p id="modalDesc" style="color: var(--text-muted); margin-bottom: 15px; line-height: 1.5;"></p>
-            <div style="display: flex; justify-content: space-between; align-items: center; border-top: 1px solid var(--border-color); padding-top: 15px;">
-                <span id="modalPrice" class="price" style="font-size: 1.3rem;"></span>
-                <button id="closeModalBtn" onclick="closeModalDirect()" style="background: var(--gold); color: #000; border: none; padding: 10px 20px; border-radius: 12px; font-weight: bold; cursor: pointer;">Close</button>
             </div>
         </div>
     </div>
@@ -200,25 +334,100 @@
         let allMenuData = [];
         let currentLang = 'en';
         let currentCategory = 'All';
+        let selectedRatingText = 'Very Satisfied';
         let currentSlide = 0;
         let sliderInterval;
         let isListView = false;
+        let currentPayments = [];
+        let currentSettings = {};
 
         const dictionary = {
-            en: { all: "All", pay: "Payment Options", search: "Search food or drink...", close: "Close", details: "Details", noFood: "No food items found", specialTitle: "Today's Special Recommendation" },
-            am: { all: "ሁሉም", pay: "የክፍያ አማራጮች", search: "ምግብ ወይም መጠጥ ይፈልጉ...", close: "ዝጋ", details: "ዝርዝር", noFood: "ምንም ምግብ አልተገኘም", specialTitle: "የዛሬ ልዩ የምግብ ጥቆማ" },
-            ar: { all: "الكل", pay: "خيارات الدفع", search: "ابحث عن طعام أو شراب...", close: "إغلاق", details: "تفاصيل", noFood: "لم يتم العثور على طعام", specialTitle: "عرض اليوم المميز" },
-            fr: { all: "Tout", pay: "Options de Paiement", search: "Rechercher...", close: "Fermer", details: "Détails", noFood: "Aucun plat trouvé", specialTitle: "Spécial du Jour" },
-            tr: { all: "Tümü", pay: "Ödeme Seçenekleri", search: "Yemek veya içecek ara...", close: "Kapat", details: "Detay", noFood: "Yemek bulunamadı", specialTitle: "Günün Özel Önerisi" },
-            zh: { all: "全部", pay: "付款方式", search: "搜索食物或饮料...", close: "关闭", details: "详情", noFood: "未找到食物", specialTitle: "今日特色推荐" }
+            en: { 
+                all: "All", pay: "Payment Options", search: "Search food or drink...", close: "Close", details: "Details", 
+                noFood: "No food items found", specialTitle: "Today's Special Recommendation", currency: "Birr",
+                accountLbl: "Account", nameLbl: "Name", noPay: "No payment account added yet.",
+                fbTitle: "Rate Our Service & Feedback", namePh: "Your Name", contactPh: "Phone or Email", msgPh: "Your feedback or comment...", subBtn: "Submit Feedback",
+                successMsg: "Thank you! Your feedback has been sent successfully.",
+                r1: "⭐ Very Satisfied", r2: "🌟 Medium", r3: "⚠️ Not Satisfied"
+            },
+            am: { 
+                all: "ሁሉም", pay: "የክፍያ አማራጮች", search: "ምግብ ወይም መጠጥ ይፈልጉ...", close: "ዝጋ", details: "ዝርዝር", 
+                noFood: "ምንም ምግብ አልተገኘም", specialTitle: "የዛሬ ልዩ የምግብ ጥቆማ", currency: "ብር",
+                accountLbl: "አካውንት", nameLbl: "ስም", noPay: "ምንም የክፍያ አካውንት አልተጨመረም።",
+                fbTitle: "አገልግሎታችንን ይገመግሙና አስተያየት ይስጡ", namePh: "ስምዎ", contactPh: "ስልክ ቁጥር ወይም ኢሜል", msgPh: "አስተያየትዎን እዚህ ይጻፉ...", subBtn: "አስተያየት ላክ",
+                successMsg: "እናመሰግናለን! አስተያየትዎ በስኬት ተልኳል።",
+                r1: "⭐ በጣም ረክቻለሁ", r2: "🌟 መካከለኛ", r3: "⚠️ አልረካሁም"
+            },
+            om: { 
+                all: "Hunda", pay: "Filannoowwan Kaffaltii", search: "Nyaata ykn dhugaatii barbaadi...", close: "Cufi", details: "Ibsa", 
+                noFood: "Nyaanni hin argamne", specialTitle: "Adda Har'aa (Today's Special)", currency: "Birrii",
+                accountLbl: "Herrega", nameLbl: "Maqaa", noPay: "Herregni kaffaltii hin dabalamne.",
+                fbTitle: "Tajaajila Keenya Madaalaa fi Yaada Kennaa", namePh: "Maqaa Keessanii", contactPh: "Bilbila ykn Iimeelii", msgPh: "Yaada keessan asitti barreessaa...", subBtn: "Yaada Ergi",
+                successMsg: "Galatoomaa! Yaadni keessan milkaa'inaan ergameera.",
+                r1: "⭐ Baay'ee Gammadeera", r2: "🌟 Giddugaleessa", r3: "⚠️ Hin Gammadne"
+            },
+            ar: { 
+                all: "الكل", pay: "خيارات الدفع", search: "ابحث عن طعام أو شراب...", close: "إغلاق", details: "تفاصيل", 
+                noFood: "لم يتم العثور على طعام", specialTitle: "عرض اليوم المميز", currency: "بر",
+                accountLbl: "الحساب", nameLbl: "الاسم", noPay: "لم تتم إضافة حساب دفع بعد.",
+                fbTitle: "قيم خدمتنا واترك ملاحظاتك", namePh: "اسمك", contactPh: "رقم الهاتف أو البريد", msgPh: "اكتب ملاحظاتك هنا...", subBtn: "إرسال التعليق",
+                successMsg: "شكرا لك! تم إرسال ملاحظاتك بنجاح.",
+                r1: "⭐ راض جدا", r2: "🌟 متوسط", r3: "⚠️ غير راض"
+            },
+            fr: { 
+                all: "Tout", pay: "Options de Paiement", search: "Rechercher...", close: "Fermer", details: "Détails", 
+                noFood: "Aucun plat trouvé", specialTitle: "Spécial du Jour", currency: "Birr",
+                accountLbl: "Compte", nameLbl: "Nom", noPay: "Aucun compte de paiement ajouté.",
+                fbTitle: "Évaluez notre service et avis", namePh: "Votre Nom", contactPh: "Téléphone ou Email", msgPh: "Votre commentaire...", subBtn: "Soumettre",
+                successMsg: "Merci ! Votre avis a été envoyé.",
+                r1: "⭐ Très satisfait", r2: "🌟 Moyen", r3: "⚠️ Pas satisfait"
+            },
+            "zh-CN": { 
+                all: "全部", pay: "付款方式", search: "搜索食物或饮料...", close: "关闭", details: "详情", 
+                noFood: "未找到食物", specialTitle: "今日特色推荐", currency: "比尔",
+                accountLbl: "账号", nameLbl: "姓名", noPay: "尚未添加付款账户。",
+                fbTitle: "评价我们的服务与反馈", namePh: "您的姓名", contactPh: "电话或邮箱", msgPh: "请输入您的意见...", subBtn: "提交反馈",
+                successMsg: "谢谢！您的反馈已成功发送。",
+                r1: "⭐ 非常满意", r2: "🌟 一般", r3: "⚠️ 不满意"
+            }
         };
 
+        function googleTranslateElementInit() {
+            new google.translate.TranslateElement({
+                pageLanguage: 'en',
+                includedLanguages: 'en,am,om,ar,fr,zh-CN',
+                autoDisplay: false
+            }, 'google_translate_element');
+        }
+
+        function triggerGoogleTranslate(langCode) {
+            const combo = document.querySelector('.goog-te-combo');
+            if (combo) {
+                combo.value = langCode;
+                combo.dispatchEvent(new Event('change'));
+            }
+        }
+
+        function initScrollReveal() {
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('visible');
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08 });
+
+            document.querySelectorAll('.reveal-item').forEach(el => observer.observe(el));
+        }
+
         window.addEventListener('load', () => {
+            initScrollReveal();
             setTimeout(() => {
                 const splash = document.getElementById('splashScreen');
                 splash.style.opacity = '0';
-                setTimeout(() => splash.style.display = 'none', 800);
-            }, 2600);
+                setTimeout(() => splash.style.display = 'none', 600);
+            }, 2400);
             loadData();
         });
 
@@ -248,54 +457,64 @@
         }
 
         async function loadData() {
-            const [menuRes, settingsRes, paymentRes] = await Promise.all([
-                fetch('/api/menu'),
-                fetch('/api/settings'),
-                fetch('/api/payments')
-            ]);
-            allMenuData = await menuRes.json();
-            const settings = await settingsRes.json();
-            const payments = await paymentRes.json();
+            try {
+                const [menuRes, settingsRes, paymentRes] = await Promise.all([
+                    fetch('/api/menu'),
+                    fetch('/api/settings'),
+                    fetch('/api/payments')
+                ]);
+                allMenuData = await menuRes.json();
+                currentSettings = await settingsRes.json();
+                currentPayments = await paymentRes.json();
+            } catch (e) {
+                allMenuData = [];
+                currentSettings = {};
+                currentPayments = [];
+            }
 
-            document.getElementById('restName').innerText = settings.restaurant_name || 'Hijra Restaurant';
-            document.getElementById('subTitle').innerText = settings.subtitle || 'Welcome! Choose from our delicious luxury menu';
-            document.getElementById('hoursBadge').innerHTML = `<i class="fas fa-clock"></i> ${settings.working_hours || '08:00 AM - 10:00 PM'}`;
-            document.getElementById('addressBadge').innerHTML = `<i class="fas fa-map-marker-alt"></i> ${settings.address || 'Addis Ababa'}`;
+            applySettingsAndPayments();
+            renderFeaturedSlider();
+            buildCategories();
+            renderMenu(allMenuData);
+        }
+
+        function applySettingsAndPayments() {
+            const dict = dictionary[currentLang] || dictionary.en;
+            document.getElementById('restName').innerText = currentSettings.restaurant_name || 'Hijra Restaurant';
+            document.getElementById('subTitle').innerText = currentSettings.subtitle || 'Welcome! Choose from our delicious luxury menu';
+            document.getElementById('hoursBadge').innerHTML = `<i class="fas fa-clock"></i> ${currentSettings.working_hours || '08:00 AM - 10:00 PM'}`;
+            document.getElementById('addressBadge').innerHTML = `<i class="fas fa-map-marker-alt"></i> ${currentSettings.address || 'Addis Ababa'}`;
             
-            if(settings.logo_url) {
-                document.getElementById('logoContainer').innerHTML = `<img src="${settings.logo_url}" alt="Logo" class="header-logo">`;
+            if(currentSettings.logo_url) {
+                document.getElementById('logoContainer').innerHTML = `<img src="${currentSettings.logo_url}" alt="Logo" class="header-logo">`;
             }
 
             const devLink = document.getElementById('devLink');
-            devLink.href = settings.developer_link || '#';
+            devLink.href = currentSettings.developer_link || '#';
 
             let socialHTML = '';
-            if(settings.social_tiktok) socialHTML += `<a href="${settings.social_tiktok}" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>`;
-            if(settings.social_instagram) socialHTML += `<a href="${settings.social_instagram}" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>`;
-            if(settings.social_whatsapp) socialHTML += `<a href="${settings.social_whatsapp}" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>`;
-            if(settings.social_facebook) socialHTML += `<a href="${settings.social_facebook}" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>`;
-            if(settings.social_email) socialHTML += `<a href="mailto:${settings.social_email}" title="Email"><i class="fas fa-envelope"></i></a>`;
+            if(currentSettings.social_tiktok) socialHTML += `<a href="${currentSettings.social_tiktok}" target="_blank" title="TikTok"><i class="fab fa-tiktok"></i></a>`;
+            if(currentSettings.social_instagram) socialHTML += `<a href="${currentSettings.social_instagram}" target="_blank" title="Instagram"><i class="fab fa-instagram"></i></a>`;
+            if(currentSettings.social_whatsapp) socialHTML += `<a href="${currentSettings.social_whatsapp}" target="_blank" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>`;
+            if(currentSettings.social_facebook) socialHTML += `<a href="${currentSettings.social_facebook}" target="_blank" title="Facebook"><i class="fab fa-facebook"></i></a>`;
+            if(currentSettings.social_email) socialHTML += `<a href="mailto:${currentSettings.social_email}" title="Email"><i class="fas fa-envelope"></i></a>`;
             document.getElementById('socialIcons').innerHTML = socialHTML;
 
             const payContainer = document.getElementById('paymentContainer');
             payContainer.innerHTML = '';
-            if(payments.length === 0) {
-                payContainer.innerHTML = `<p style="color:var(--text-muted);">No payment account added yet.</p>`;
+            if(currentPayments.length === 0) {
+                payContainer.innerHTML = `<p style="color:var(--text-muted);">${dict.noPay}</p>`;
             } else {
-                payments.forEach(p => {
+                currentPayments.forEach(p => {
                     payContainer.innerHTML += `
                         <div class="payment-card">
                             <strong>${p.bank_name}</strong><br>
-                            Account: ${p.account_number}<br>
-                            Name: ${p.account_holder || ''}
+                            ${dict.accountLbl}: ${p.account_number}<br>
+                            ${dict.nameLbl}: ${p.account_holder || ''}
                         </div>
                     `;
                 });
             }
-
-            renderFeaturedSlider();
-            buildCategories();
-            renderMenu(allMenuData);
         }
 
         function changeLanguage() {
@@ -303,17 +522,29 @@
             document.documentElement.lang = currentLang;
             document.documentElement.dir = (currentLang === 'ar') ? 'rtl' : 'ltr';
             
-            const dict = dictionary[currentLang];
+            const dict = dictionary[currentLang] || dictionary.en;
             document.getElementById('searchInput').placeholder = dict.search;
             document.getElementById('payTitle').innerHTML = `<i class="fas fa-wallet"></i> ${dict.pay}`;
             document.getElementById('closeModalBtn').innerText = dict.close;
+            document.getElementById('fbTitle').innerHTML = `<i class="fas fa-star"></i> ${dict.fbTitle}`;
+            document.getElementById('fbName').placeholder = dict.namePh;
+            document.getElementById('fbContact').placeholder = dict.contactPh;
+            document.getElementById('fbMessage').placeholder = dict.msgPh;
+            document.getElementById('submitFbBtn').innerText = dict.subBtn;
 
+            document.getElementById('rate1').innerText = dict.r1;
+            document.getElementById('rate2').innerText = dict.r2;
+            document.getElementById('rate3').innerText = dict.r3;
+
+            applySettingsAndPayments();
             renderFeaturedSlider();
             buildCategories();
             filterMenu();
+            triggerGoogleTranslate(currentLang);
         }
 
         function renderFeaturedSlider() {
+            const dict = dictionary[currentLang] || dictionary.en;
             const featuredItems = allMenuData.filter(item => item.is_featured === 1);
             const track = document.getElementById('sliderTrack');
             track.innerHTML = '';
@@ -329,10 +560,10 @@
                     <div class="featured-card">
                         <img src="${item.image_url || 'https://via.placeholder.com/100'}" alt="${item.title}">
                         <div class="featured-info">
-                            <h3>🔥 ${dictionary[currentLang].specialTitle}</h3>
+                            <h3>🔥 ${dict.specialTitle}</h3>
                             <h4 style="color:#fff; margin-bottom:4px;">${item.title}</h4>
                             <p>${item.description || ''}</p>
-                            <div class="featured-price">${item.price} Birr</div>
+                            <div class="featured-price">${item.price} ${dict.currency}</div>
                         </div>
                     </div>
                 `;
@@ -348,10 +579,12 @@
         }
 
         function buildCategories() {
-            const allCatText = dictionary[currentLang].all;
+            const dict = dictionary[currentLang] || dictionary.en;
+            const allCatText = dict.all;
             const uniqueCats = [...new Set(allMenuData.map(i => i.category))];
             const container = document.getElementById('categoryContainer');
-            container.innerHTML = `<button class="cat-btn ${currentCategory === 'All' || currentCategory === 'ሁሉም' ? 'active' : ''}" onclick="selectCategory('All', this)">${allCatText}</button>`;
+            const isAllActive = (currentCategory === 'All');
+            container.innerHTML = `<button class="cat-btn ${isAllActive ? 'active' : ''}" onclick="selectCategory('All', this)">${allCatText}</button>`;
             
             uniqueCats.forEach(cat => {
                 const isActive = (currentCategory === cat);
@@ -370,24 +603,26 @@
             const query = document.getElementById('searchInput').value.toLowerCase();
             const filtered = allMenuData.filter(item => {
                 const matchesSearch = item.title.toLowerCase().includes(query) || (item.description && item.description.toLowerCase().includes(query));
-                const matchesCat = (currentCategory === 'All' || currentCategory === 'ሁሉም' || item.category === currentCategory);
+                const matchesCat = (currentCategory === 'All' || item.category === currentCategory);
                 return matchesSearch && matchesCat;
             });
             renderMenu(filtered);
         }
 
         function renderMenu(data) {
+            const dict = dictionary[currentLang] || dictionary.en;
             const container = document.getElementById('menuContainer');
             container.innerHTML = '';
 
             if(data.length === 0) {
-                container.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">${dictionary[currentLang].noFood}</div>`;
+                container.innerHTML = `<div style="grid-column: 1/-1; text-align: center; padding: 40px; color: var(--text-muted);">${dict.noFood}</div>`;
                 return;
             }
 
             data.forEach(item => {
+                const safeItem = encodeURIComponent(JSON.stringify(item));
                 container.innerHTML += `
-                    <div class="card" onclick='openModal(${JSON.stringify(item)})'>
+                    <div class="card reveal-item" onclick="openModalEncoded('${safeItem}')">
                         <div class="card-img-box">
                             <img src="${item.image_url || 'https://via.placeholder.com/300'}" alt="${item.title}">
                             ${item.is_featured ? '<span class="badge">Special</span>' : ''}
@@ -398,20 +633,55 @@
                                 <div class="card-desc">${item.description || ''}</div>
                             </div>
                             <div class="card-footer">
-                                <span class="price">${item.price} Birr</span>
-                                <button class="view-btn">${dictionary[currentLang].details}</button>
+                                <span class="price">${item.price} ${dict.currency}</span>
+                                <button class="view-btn">${dict.details}</button>
                             </div>
                         </div>
                     </div>
                 `;
             });
+            initScrollReveal();
         }
 
-        function openModal(item) {
+        function selectRating(btn, ratingText) {
+            document.querySelectorAll('.rating-btn').forEach(b => b.classList.remove('active'));
+            btn.classList.add('active');
+            selectedRatingText = ratingText;
+        }
+
+        async function submitFeedback(e) {
+            e.preventDefault();
+            const dict = dictionary[currentLang] || dictionary.en;
+            const data = {
+                name: document.getElementById('fbName').value,
+                contact: document.getElementById('fbContact').value,
+                rating: selectedRatingText,
+                message: document.getElementById('fbMessage').value
+            };
+
+            const res = await fetch('/api/feedback', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            });
+
+            if(res.ok) {
+                alert(dict.successMsg);
+                document.getElementById('fbName').value = '';
+                document.getElementById('fbContact').value = '';
+                document.getElementById('fbMessage').value = '';
+            } else {
+                alert('Error submitting feedback.');
+            }
+        }
+
+        function openModalEncoded(encodedItem) {
+            const item = JSON.parse(decodeURIComponent(encodedItem));
+            const dict = dictionary[currentLang] || dictionary.en;
             document.getElementById('modalImg').src = item.image_url || 'https://via.placeholder.com/300';
             document.getElementById('modalTitle').innerText = item.title;
             document.getElementById('modalDesc').innerText = item.description || '';
-            document.getElementById('modalPrice').innerText = item.price + ' Birr';
+            document.getElementById('modalPrice').innerText = item.price + ' ' + dict.currency;
             document.getElementById('foodModal').classList.add('active');
         }
 
@@ -423,5 +693,6 @@
             document.getElementById('foodModal').classList.remove('active');
         }
     </script>
+    <script src="https://translate.google.com/translate_a/element.js?cb=googleTranslateElementInit"></script>
 </body>
 </html>
