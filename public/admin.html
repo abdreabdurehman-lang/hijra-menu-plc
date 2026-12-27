@@ -66,7 +66,7 @@
         .btn-danger { background: #e74c3c; color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; border: none; cursor: pointer; }
         .btn-special { background: #3498db; color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; border: none; cursor: pointer; margin-right: 5px; }
         .btn-special.active { background: #f39c12; font-weight: bold; }
-        .btn-stock { background: #e67e22; color: #fff; padding: 6px 12px; border-radius: 8px; font-size: 0.8rem; border: none; cursor: pointer; margin-right: 5px; font-weight: bold; }
+        .btn-stock { background: #27ae60; color: #fff; padding: 7px 14px; border-radius: 8px; font-size: 0.82rem; border: none; cursor: pointer; font-weight: bold; min-width: 150px; }
         table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.9rem; }
         th, td { padding: 12px; text-align: left; border-bottom: 1px solid #333; }
         th { color: var(--gold); background: #181818; }
@@ -184,7 +184,7 @@
                                 <th>Name</th>
                                 <th>Category</th>
                                 <th>Price</th>
-                                <th>Stock Status</th>
+                                <th>Stock (ON / OFF)</th>
                                 <th>Special Slider</th>
                                 <th>Actions</th>
                             </tr>
@@ -290,7 +290,7 @@
                         <td>${item.price} Birr</td>
                         <td>
                             <button class="btn-stock" style="background: ${isOutOfStock ? '#c0392b' : '#27ae60'};" onclick="toggleStock(${item.id}, ${item.is_available})">
-                                ${isOutOfStock ? '🔴 Out of Stock (Click to In Stock)' : '🟢 In Stock (Click to Out of Stock)'}
+                                ${isOutOfStock ? 'OFF (አልቋል)' : 'ON (አለ)'}
                             </button>
                         </td>
                         <td>
@@ -335,10 +335,10 @@
             formData.append('old_logo_url', currentLogoUrl);
             
             const logoInput = document.getElementById('logoFile').files[0];
-            if(logoInput) formData.append('logo', logoInput);
+            if (logoInput) formData.append('logo', logoInput);
 
             const res = await fetch('/api/settings', { method: 'POST', body: formData });
-            if(res.ok) { alert('Settings updated successfully!'); location.reload(); }
+            if (res.ok) { alert('Settings updated successfully!'); location.reload(); }
         }
 
         async function toggleStock(id, currentAvail) {
@@ -372,11 +372,11 @@
             formData.append('image', document.getElementById('imageFile').files[0]);
 
             const res = await fetch('/api/menu', { method: 'POST', body: formData });
-            if(res.ok) { alert('Menu item added successfully!'); location.reload(); }
+            if (res.ok) { alert('Menu item added successfully!'); location.reload(); }
         }
 
         async function deleteMenu(id) {
-            if(confirm('Are you sure to delete this item?')) {
+            if (confirm('Are you sure to delete this item?')) {
                 await fetch(`/api/menu/${id}`, { method: 'DELETE' });
                 loadAdminData();
             }
@@ -394,11 +394,11 @@
                 headers: { 'Content-Type': 'application/json' },
                 body: JSON.stringify(data)
             });
-            if(res.ok) { alert('Payment added!'); location.reload(); }
+            if (res.ok) { alert('Payment added!'); location.reload(); }
         }
 
         async function deletePayment(id) {
-            if(confirm('Delete payment account?')) {
+            if (confirm('Delete payment account?')) {
                 await fetch(`/api/payments/${id}`, { method: 'DELETE' });
                 loadAdminData();
             }
